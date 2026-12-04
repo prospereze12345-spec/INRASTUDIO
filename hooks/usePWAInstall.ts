@@ -23,30 +23,34 @@ export function usePWAInstall(userId?: string | number | null) {
   const [uiState, setUiState] = useState<InstallUIState>("checking");
 
   useEffect(() => {
-    const info = getDeviceInfo();
-    setDevice(info);
+    const timeoutId = window.setTimeout(() => {
+      const info = getDeviceInfo();
+      setDevice(info);
 
-    if (info.isStandalone) {
-      setUiState("already-installed");
-      // Confirms an install is still active every time the installed app is opened.
-      trackPWAEvent("session", { userId, meta: { context: "app_open" } });
-      return;
-    }
+      if (info.isStandalone) {
+        setUiState("already-installed");
+        // Confirms an install is still active every time the installed app is opened.
+        trackPWAEvent("session", { userId, meta: { context: "app_open" } });
+        return;
+      }
 
-    if (info.isIOS && info.isSafari) {
-      setUiState("ios-manual");
-      return;
-    }
+      if (info.isIOS && info.isSafari) {
+        setUiState("ios-manual");
+        return;
+      }
 
-    if (info.os === "macOS" && info.isSafari) {
-      setUiState("macos-safari-manual");
-      return;
-    }
+      if (info.os === "macOS" && info.isSafari) {
+        setUiState("macos-safari-manual");
+        return;
+      }
 
-    if (!info.canInstallNative) {
-      setUiState("unsupported");
-    }
-    // else: wait for beforeinstallprompt below to flip to "native-available"
+      if (!info.canInstallNative) {
+        setUiState("unsupported");
+      }
+      // else: wait for beforeinstallprompt below to flip to "native-available"
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [userId]);
 
   useEffect(() => {
