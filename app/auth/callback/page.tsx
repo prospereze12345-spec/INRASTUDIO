@@ -58,6 +58,7 @@ function CallbackError({
 function AuthCallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const token = searchParams?.get("token");
   const [error, setError] = useState("");
 
   // Login tokens are single-use. In development, React Strict Mode runs
@@ -68,12 +69,7 @@ function AuthCallbackContent() {
   useEffect(() => {
     if (startedRef.current) return;
 
-    const token = searchParams?.get("token");
-
-    if (!token) {
-      setError("This login link is missing or invalid.");
-      return;
-    }
+    if (!token) return;
 
     startedRef.current = true;
 
@@ -105,8 +101,13 @@ function AuthCallbackContent() {
     verifyToken();
   }, [searchParams, router]);
 
-  if (error) {
-    return <CallbackError message={error} onRetry={() => router.push("/login")} />;
+  if (!token || error) {
+    return (
+      <CallbackError
+        message={error || "This login link is missing or invalid."}
+        onRetry={() => router.push("/login")}
+      />
+    );
   }
 
   // While verifying (and during the redirect) the user sees the dashboard
