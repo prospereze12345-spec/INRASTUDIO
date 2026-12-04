@@ -99,7 +99,7 @@ function AuthCallbackContent() {
     };
 
     verifyToken();
-  }, [searchParams, router]);
+  }, [token, router]);
 
   if (!token || error) {
     return (
