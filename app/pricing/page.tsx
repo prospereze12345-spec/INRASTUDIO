@@ -225,10 +225,6 @@ function PricingSkeleton() {
   const { tokens } = useTheme();
   const { panel, panelSoft, rule, marigold } = tokens;
 
-  const Bar = ({ className }: { className: string }) => (
-    <div className={`animate-pulse ${className}`} style={{ background: rule }} />
-  );
-
   return (
     <section
       id="pricing"
@@ -240,10 +236,10 @@ function PricingSkeleton() {
 
       {/* Header placeholder */}
       <div className="mx-auto mb-14 flex max-w-4xl flex-col items-center md:mb-20">
-        <Bar className="mb-5 h-3 w-48 rounded-full" />
-        <Bar className="h-10 w-full max-w-xl rounded-xl sm:h-12" />
-        <Bar className="mt-3 h-10 w-2/3 max-w-sm rounded-xl sm:h-12" />
-        <Bar className="mt-6 h-3 w-full max-w-md rounded-full" />
+        <div className="animate-pulse mb-5 h-3 w-48 rounded-full" style={{ background: rule }} />
+        <div className="animate-pulse h-10 w-full max-w-xl rounded-xl sm:h-12" style={{ background: rule }} />
+        <div className="animate-pulse mt-3 h-10 w-2/3 max-w-sm rounded-xl sm:h-12" style={{ background: rule }} />
+        <div className="animate-pulse mt-6 h-3 w-full max-w-md rounded-full" style={{ background: rule }} />
       </div>
 
       {/* Card placeholders */}
@@ -272,29 +268,29 @@ function PricingSkeleton() {
               )}
 
               <div className="flex flex-1 flex-col p-6 sm:p-8 lg:p-9">
-                <Bar className="mb-3 h-3 w-24 rounded-full" />
-                <Bar className="h-8 w-40 rounded-lg" />
-                <Bar className="mt-3 h-3 w-32 rounded-full" />
+                <div className="animate-pulse mb-3 h-3 w-24 rounded-full" style={{ background: rule }} />
+                <div className="animate-pulse h-8 w-40 rounded-lg" style={{ background: rule }} />
+                <div className="animate-pulse mt-3 h-3 w-32 rounded-full" style={{ background: rule }} />
 
                 <div
                   className="mt-8 pb-8"
                   style={{ borderBottom: `1px dashed ${rule}` }}
                 >
-                  <Bar className="h-14 w-40 rounded-xl" />
-                  <Bar className="mt-3 h-3 w-24 rounded-full" />
+                  <div className="animate-pulse h-14 w-40 rounded-xl" style={{ background: rule }} />
+                  <div className="animate-pulse mt-3 h-3 w-24 rounded-full" style={{ background: rule }} />
                 </div>
 
                 <div className="flex-1 space-y-4 py-8">
-                  <Bar className="mb-5 h-3 w-28 rounded-full" />
+                  <div className="animate-pulse mb-5 h-3 w-28 rounded-full" style={{ background: rule }} />
                   {[0, 1, 2].map((row) => (
                     <div key={row} className="flex items-center gap-3">
-                      <Bar className="h-4 w-4 shrink-0 rounded-full" />
-                      <Bar className="h-3 w-full max-w-[200px] rounded-full" />
+                      <div className="animate-pulse h-4 w-4 shrink-0 rounded-full" style={{ background: rule }} />
+                      <div className="animate-pulse h-3 w-full max-w-[200px] rounded-full" style={{ background: rule }} />
                     </div>
                   ))}
                 </div>
 
-                <Bar className="h-[52px] w-full rounded-full" />
+                <div className="animate-pulse h-[52px] w-full rounded-full" style={{ background: rule }} />
               </div>
             </div>
           );
@@ -572,7 +568,11 @@ function Pricing() {
   }, []);
 
   useEffect(() => {
-    fetchPlans();
+    const timeoutId = window.setTimeout(() => {
+      void fetchPlans();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [fetchPlans]);
 
   const handlePurchase = async (plan: Plan) => {
