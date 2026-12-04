@@ -538,6 +538,15 @@ function Perforation() {
 // Page
 // ─────────────────────────────────────────────────────────────────────────────
 function DashboardPageInner() {
+  const [currentTime, setCurrentTime] = useState(0);
+
+  useEffect(() => {
+    const updateClock = () => setCurrentTime(Date.now());
+    updateClock();
+    const intervalId = window.setInterval(updateClock, 60_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   const { tokens } = useTheme();
 
   const {
@@ -1901,14 +1910,6 @@ function DashboardPageInner() {
 }
 
 export default function DashboardPage() {
-  const [currentTime, setCurrentTime] = useState(0);
-
-  useEffect(() => {
-    const updateClock = () => setCurrentTime(Date.now());
-    updateClock();
-    const intervalId = window.setInterval(updateClock, 60_000);
-    return () => window.clearInterval(intervalId);
-  }, []);
   return (
     <ThemeProvider>
       <DashboardPageInner />
