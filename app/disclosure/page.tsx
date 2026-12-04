@@ -33,7 +33,7 @@ borderColor: rule,
 className="text-3xl leading-snug tracking-tight md:text-4xl"
 style={{ color: textPrimary }}
 >
-We're software, not a design agency. <br />
+We&apos;re software, not a design agency. <br />
 Give it one photo and it hands back a flyer, five captions and a
 video — no brief, no back-and-forth. </h2> </div>
 
