@@ -409,7 +409,7 @@ function Hero() {
           className="mx-auto mb-8 max-w-lg text-base leading-relaxed md:text-lg lg:mx-0"
           style={{ color: tokens.textMuted }}
         >
-          Send a photo of what you're selling. You'll get a flyer with your
+          Send a photo of what you&apos;re selling. You&apos;ll get a flyer with your
           logo already on it, captions written for each platform, and a short
           video for your Status — most orders are ready in under five minutes.
         </motion.p>
@@ -532,7 +532,7 @@ function WhoItsFor() {
               fontFamily: "'Archivo Black', var(--font-display), sans-serif",
             }}
           >
-            If you sell like this, it's built for you.
+            If you sell like this, it&apos;s built for you.
           </h2>
 
           <p
@@ -599,7 +599,7 @@ function HowItWorks() {
               fontFamily: "'Archivo Black', var(--font-display), sans-serif",
             }}
           >
-            There's really only one hard part.
+            There&apos;s really only one hard part.
           </h2>
 
           <p className="mt-3 max-w-xl text-base leading-relaxed text-[var(--ink)]/70 md:text-lg">
@@ -1067,7 +1067,7 @@ function CallToAction() {
                 fontFamily: "'Archivo Black', var(--font-display), sans-serif",
               }}
             >
-              Your next flyer starts with whatever's on your phone right now.
+              Your next flyer starts with whatever&apos;s on your phone right now.
             </h2>
 
             <Link

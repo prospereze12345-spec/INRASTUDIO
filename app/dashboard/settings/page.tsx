@@ -175,10 +175,14 @@ export default function SettingsPage() {
   const [country, setCountry] = useState("NG");
 
   useEffect(() => {
-    if (user) {
+    if (!user) return;
+
+    const timeoutId = window.setTimeout(() => {
       setFullName(user.full_name || "");
       setCountry(user.country || "NG");
-    }
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [user]);
 
   const handleSave = async () => {

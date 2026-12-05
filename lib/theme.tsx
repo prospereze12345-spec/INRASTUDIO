@@ -79,17 +79,21 @@ export function ThemeProvider({
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
+    const timeoutId = window.setTimeout(() => {
+      try {
+        const stored = window.localStorage.getItem(STORAGE_KEY);
 
-      if (stored === "light" || stored === "dark") {
-        setMode(stored);
+        if (stored === "light" || stored === "dark") {
+          setMode(stored);
+        }
+      } catch {
+        // Continue with the default theme if localStorage is unavailable.
       }
-    } catch {
-      // Continue with the default theme if localStorage is unavailable.
-    }
 
-    setMounted(true);
+      setMounted(true);
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {

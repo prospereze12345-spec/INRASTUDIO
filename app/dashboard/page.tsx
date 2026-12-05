@@ -538,6 +538,15 @@ function Perforation() {
 // Page
 // ─────────────────────────────────────────────────────────────────────────────
 function DashboardPageInner() {
+  const [currentTime, setCurrentTime] = useState(0);
+
+  useEffect(() => {
+    const updateClock = () => setCurrentTime(Date.now());
+    updateClock();
+    const intervalId = window.setInterval(updateClock, 60_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   const { tokens } = useTheme();
 
   const {
@@ -894,7 +903,7 @@ function DashboardPageInner() {
   const isProExpired = (data: DashboardData | null) => {
     if (!data || data.plan.plan_type !== "pro") return false;
     if (!data.end_date) return false;
-    return new Date(data.end_date).getTime() <= Date.now();
+    return currentTime > 0 && new Date(data.end_date).getTime() <= currentTime;
   };
 
 

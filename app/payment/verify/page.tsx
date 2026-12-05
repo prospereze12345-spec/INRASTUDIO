@@ -184,7 +184,7 @@ function PendingPayment() {
           className="mb-7 text-sm leading-6"
           style={{ color: textMuted }}
         >
-          We haven't received final confirmation from the payment provider
+          We haven&apos;t received final confirmation from the payment provider
           yet. Your payment has not been marked as failed. You can check your
           dashboard shortly.
         </p>
